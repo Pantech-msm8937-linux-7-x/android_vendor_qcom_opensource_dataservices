@@ -19,10 +19,16 @@ cc_defaults {
 
 cc_library_shared {
     name: "librmnetctl",
-    header_libs: [
-        "qti_kernel_headers",
-        "device_kernel_headers",
-    ],
+    /* linux/rmnet_data.h: the upstream rmnet driver needs no kernel headers
+     * but those of bionic
+     */
+    header_libs: select(soong_config_variable("rmnetctl", "old_rmnet_data"), {
+        "true": [
+            "qti_kernel_headers",
+            "device_kernel_headers",
+        ],
+        default: [],
+    }),
     defaults: ["librmnetctl_defaults"],
     srcs: ["src/librmnetctl.c"],
 }
