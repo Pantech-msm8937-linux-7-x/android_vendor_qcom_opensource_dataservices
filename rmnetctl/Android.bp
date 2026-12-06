@@ -22,6 +22,8 @@ rmnetctl_cc_defaults {
     cflags: [
         "-Wall",
         "-Werror",
+        // Android 12 still warns about unused parameters by default
+        "-Wno-unused-parameter",
     ],
     header_libs: ["librmnetctl_headers"],
     soong_config_variables: {
